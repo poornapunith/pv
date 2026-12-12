@@ -508,14 +508,6 @@ body {
   border-color: var(--accent);
 }
 
-/* Footer */
-.site-footer {
-  margin-top: 40px;
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 0.82rem;
-}
-
 @media (max-width: 520px) {
   .page-shell {
     padding: 16px 14px 40px;

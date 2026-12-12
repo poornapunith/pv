@@ -8,6 +8,5 @@ window.SITE_CONFIG = {
   socials: {
     instagram: "https://www.instagram.com/poornasview",
     youtube: "https://www.youtube.com/@poornasview"
-  },
-  footerDisclosure: "Disclosure: All product links on this page are Amazon affiliate links. As an Amazon Associate, I earn from qualifying purchases at no extra cost to you."
+  }
 };

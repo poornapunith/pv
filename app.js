@@ -21,7 +21,6 @@
     productGrid: document.getElementById("product-grid"),
     emptyState: document.getElementById("empty-state"),
     resetFilters: document.getElementById("reset-filters"),
-    footerDisclosure: document.getElementById("footer-disclosure"),
     themeToggle: document.getElementById("theme-toggle"),
     themeIcon: document.getElementById("theme-icon")
   };
@@ -51,7 +50,6 @@
     els.handle.textContent = config.handle || "";
     els.handle.hidden = !config.handle;
     els.bio.textContent = config.bio || "";
-    els.footerDisclosure.textContent = config.footerDisclosure || "";
 
     if (config.avatarUrl) {
       els.avatar.textContent = "";
