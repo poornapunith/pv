@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recommended Products | Creator Picks</title>
+  <meta name="description" content="Curated products recommended on Instagram and YouTube." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="avatar" id="creator-avatar" aria-hidden="true">CP</div>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Toggle light/dark theme"
+        >
+          <span class="theme-icon" id="theme-icon">☾</span>
+        </button>
+      </div>
+
+      <h1 class="brand-name" id="brand-name">Creator Picks</h1>
+      <p class="handle" id="creator-handle">@yourhandle</p>
+      <p class="bio" id="creator-bio"></p>
+
+      <div class="social-links" id="social-links"></div>
+    </header>
+
+    <section class="controls" aria-label="Search and filter products">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search products, categories, or notes... (Press /)"
+          autocomplete="off"
+          aria-label="Search listed products"
+        />
+        <button
+          type="button"
+          id="clear-search"
+          class="clear-search"
+          aria-label="Clear search"
+          hidden
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="category-bar" id="category-bar" role="tablist" aria-label="Product categories"></div>
+      <div class="results-meta">
+        <span id="results-count">0 products</span>
+      </div>
+    </section>
+
+    <main>
+      <div class="product-grid" id="product-grid"></div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">🔍</div>
+        <h2>No matching products found</h2>
+        <p>Try a different keyword or switch back to all categories.</p>
+        <button type="button" id="reset-filters" class="btn-secondary">Reset filters</button>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p id="footer-disclosure"></p>
+    </footer>
+  </div>
+
+  <script src="data/site-config.js"></script>
+  <script src="data/products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
