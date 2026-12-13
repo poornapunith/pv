@@ -1,7 +1,12 @@
 (() => {
   const config = window.SITE_CONFIG || {};
   // Reverse so the newest product added at the end of PRODUCTS appears first.
-  const products = Array.isArray(window.PRODUCTS) ? [...window.PRODUCTS].reverse() : [];
+  const products = Array.isArray(window.PRODUCTS)
+    ? [...window.PRODUCTS].reverse().map((item, idx) => ({
+        ...item,
+        _isNew: idx < 2
+      }))
+    : [];
 
   const state = {
     query: "",
@@ -14,6 +19,8 @@
     handle: document.getElementById("creator-handle"),
     bio: document.getElementById("creator-bio"),
     socialLinks: document.getElementById("social-links"),
+    sharePage: document.getElementById("share-page"),
+    shareLabel: document.getElementById("share-label"),
     searchInput: document.getElementById("search-input"),
     clearSearch: document.getElementById("clear-search"),
     categoryBar: document.getElementById("category-bar"),
@@ -43,8 +50,54 @@
     els.themeIcon.textContent = theme === "dark" ? "☀" : "☾";
   }
 
+  function createSocialIcon(key) {
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+
+    if (key === "instagram") {
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+
+      const rect = document.createElementNS(svgNS, "rect");
+      rect.setAttribute("x", "2");
+      rect.setAttribute("y", "2");
+      rect.setAttribute("width", "20");
+      rect.setAttribute("height", "20");
+      rect.setAttribute("rx", "5");
+      rect.setAttribute("ry", "5");
+
+      const path = document.createElementNS(svgNS, "path");
+      path.setAttribute("d", "M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z");
+
+      const dot = document.createElementNS(svgNS, "line");
+      dot.setAttribute("x1", "17.5");
+      dot.setAttribute("y1", "6.5");
+      dot.setAttribute("x2", "17.51");
+      dot.setAttribute("y2", "6.5");
+
+      svg.appendChild(rect);
+      svg.appendChild(path);
+      svg.appendChild(dot);
+    } else {
+      svg.setAttribute("fill", "currentColor");
+      const path = document.createElementNS(svgNS, "path");
+      path.setAttribute(
+        "d",
+        "M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"
+      );
+      svg.appendChild(path);
+    }
+
+    return svg;
+  }
+
   function renderProfile() {
-    const brand = config.brandName || "Creator Picks";
+    const brand = config.brandName || "POORNA'S VIEW";
     document.title = `${brand} — Recommended Products`;
     els.brandName.textContent = brand;
     els.handle.textContent = config.handle || "";
@@ -56,6 +109,9 @@
       const img = document.createElement("img");
       img.src = config.avatarUrl;
       img.alt = brand;
+      img.addEventListener("error", () => {
+        els.avatar.textContent = config.avatarText || brand.slice(0, 2).toUpperCase();
+      });
       els.avatar.appendChild(img);
     } else {
       els.avatar.textContent = config.avatarText || brand.slice(0, 2).toUpperCase();
@@ -72,11 +128,14 @@
       const url = socials[key];
       if (!url) return;
       const link = document.createElement("a");
-      link.className = "social-pill";
+      link.className = `social-pill social-pill--${key}`;
       link.href = url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = label;
+      link.appendChild(createSocialIcon(key));
+      const span = document.createElement("span");
+      span.textContent = label;
+      link.appendChild(span);
       els.socialLinks.appendChild(link);
     });
   }
@@ -172,6 +231,13 @@
     return wrap;
   }
 
+  function getCtaLabel(product) {
+    if (product.store && product.store.toLowerCase().includes("amazon")) {
+      return "Buy on Amazon ↗";
+    }
+    return "View Product ↗";
+  }
+
   function createProductCard(product) {
     const card = document.createElement("article");
     card.className = "product-card";
@@ -201,11 +267,25 @@
       media.appendChild(tag);
     }
 
-    if (product.featured) {
-      const feat = document.createElement("span");
-      feat.className = "card-featured";
-      feat.textContent = "Top Pick";
-      media.appendChild(feat);
+    if (product._isNew || product.featured) {
+      const badgesRight = document.createElement("div");
+      badgesRight.className = "card-badges-right";
+
+      if (product._isNew) {
+        const isNew = document.createElement("span");
+        isNew.className = "card-new";
+        isNew.textContent = "New";
+        badgesRight.appendChild(isNew);
+      }
+
+      if (product.featured) {
+        const feat = document.createElement("span");
+        feat.className = "card-featured";
+        feat.textContent = "Top Pick";
+        badgesRight.appendChild(feat);
+      }
+
+      media.appendChild(badgesRight);
     }
 
     card.appendChild(media);
@@ -258,7 +338,7 @@
     cta.href = product.url || "#";
     cta.target = "_blank";
     cta.rel = "noopener noreferrer";
-    cta.textContent = "View Product ↗";
+    cta.textContent = getCtaLabel(product);
     footer.appendChild(cta);
 
     body.appendChild(footer);
@@ -290,7 +370,47 @@
     els.productGrid.appendChild(fragment);
   }
 
+  async function handleShareClick() {
+    const url = window.location.href;
+    let copied = false;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(url);
+        copied = true;
+      } catch (_) {
+        copied = false;
+      }
+    }
+
+    if (!copied) {
+      const input = document.createElement("input");
+      input.value = url;
+      document.body.appendChild(input);
+      input.select();
+      try {
+        copied = document.execCommand("copy");
+      } catch (_) {
+        copied = false;
+      }
+      document.body.removeChild(input);
+    }
+
+    if (copied) {
+      els.sharePage.classList.add("copied");
+      els.shareLabel.textContent = "Copied!";
+      window.setTimeout(() => {
+        els.sharePage.classList.remove("copied");
+        els.shareLabel.textContent = "Share";
+      }, 2000);
+    }
+  }
+
   function bindEvents() {
+    if (els.sharePage) {
+      els.sharePage.addEventListener("click", handleShareClick);
+    }
+
     els.searchInput.addEventListener("input", (e) => {
       state.query = e.target.value;
       els.clearSearch.hidden = state.query.length === 0;

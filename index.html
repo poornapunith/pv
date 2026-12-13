@@ -3,18 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Recommended Products | Creator Picks</title>
-  <meta name="description" content="Curated products recommended on Instagram and YouTube." />
+  <title>POORNA'S VIEW — Recommended Products</title>
+  <meta name="description" content="Everything I use, feature, and recommend across my YouTube videos & Instagram Reels." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="page-shell">
     <header class="hero">
       <div class="hero-top">
-        <div class="avatar" id="creator-avatar" aria-hidden="true">CP</div>
+        <button
+          type="button"
+          class="share-btn"
+          id="share-page"
+          aria-label="Copy page link"
+          title="Copy link to share"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span id="share-label">Share</span>
+        </button>
+
+        <div class="avatar" id="creator-avatar" aria-hidden="true">PV</div>
+
         <button
           type="button"
           class="theme-toggle"
@@ -22,12 +42,12 @@
           aria-label="Toggle color theme"
           title="Toggle light/dark theme"
         >
-          <span class="theme-icon" id="theme-icon">☾</span>
+          <span class="theme-icon" id="theme-icon">☀</span>
         </button>
       </div>
 
-      <h1 class="brand-name" id="brand-name">Creator Picks</h1>
-      <p class="handle" id="creator-handle">@yourhandle</p>
+      <h1 class="brand-name" id="brand-name">POORNA'S VIEW</h1>
+      <p class="handle" id="creator-handle" hidden></p>
       <p class="bio" id="creator-bio"></p>
 
       <div class="social-links" id="social-links"></div>
